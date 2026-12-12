@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter to My Prayer Partner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <main class="container">
+        <!-- Tela Inicial: O Envelope -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="wax-seal" id="openBtn" title="Clique para abrir">
+                    <span>♥</span>
+                </div>
+                <div class="envelope-label">Para Você</div>
+            </div>
+            <p class="instruction">Clique no selo para abrir a carta</p>
+        </div>
+
+        <!-- Conteúdo da Carta (Oculto inicialmente) -->
+        <article class="letter-paper hidden" id="letterPaper">
+            <header class="letter-header">
+                <span class="date" id="letterDate">12 de Dezembro de 2026</span>
+                <button class="close-btn" id="closeBtn" title="Fechar carta">✕</button>
+            </header>
+
+            <div class="letter-body" contenteditable="false" id="letterContent">
+                <p class="salutation">Querida Maria Clara</p>
+                
+                <p>Escrevo estas linhas para lembrar o quanto os pequenos momentos fazem diferença no nosso dia a dia. Às vezes, na correria da rotina, esquecemos de pausar e agradecer pelas pessoas que tornam a caminhada mais leve.</p>
+                
+                <p>Que este dia traga boas surpresas, tranquilidade e motivos sinceros para sorrir. Sempre que precisar, saiba que há alguém torcendo pelas suas conquistas. Que Deus abençoe sua vida e de toda sua familia, que você siga em seu caminho se aprofudando cada dia mais.</p>
+                
+                <p class="closing">Com carinho,</p>
+                <p class="signature">Darlan Victor</p>
+            </div>
+
+            <footer class="letter-footer">
+                <button class="action-btn" id="editBtn">✏️ Editar Texto</button>
+                <button class="action-btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+            </footer>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

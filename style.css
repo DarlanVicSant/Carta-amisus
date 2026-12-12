@@ -1,0 +1,267 @@
+root
+    --bg-color: #e8e2d5;
+    --envelope-color: #c9b79c;
+    --envelope-dark: #b39f82;
+    --seal-color: #9e2a2b;
+    --paper-color: #fdfbf7;
+    --text-color: #2b2623;
+    --accent-color: #7f5539;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#d5ccb8 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- ESTILOS DO ENVELOPE --- */
+.envelope-wrapper {
+    text-align: center;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 210px;
+    background-color: var(--envelope-dark);
+    border-radius: 6px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    margin: 0 auto 20px;
+    overflow: hidden;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 115px solid var(--envelope-color);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 3;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid var(--envelope-color);
+    border-right: 160px solid var(--envelope-color);
+    border-bottom: 110px solid #bfa98a;
+    border-top: 100px solid transparent;
+    z-index: 2;
+}
+
+.wax-seal {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    height: 52px;
+    background-color: var(--seal-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f4d58d;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 4;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.wax-seal:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background-color: #b53132;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.8rem;
+    color: #4a3f35;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.instruction {
+    font-size: 0.95rem;
+    color: #5c5346;
+    font-style: italic;
+}
+
+/* --- ESTILOS DA FOLHA DE PAPEL --- */
+.letter-paper {
+    background-color: var(--paper-color);
+    width: 100%;
+    padding: 50px 60px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    position: relative;
+    /* Linhas suaves de caderno/papel de carta */
+    background-image: linear-gradient(rgba(127, 85, 57, 0.08) 1px, transparent 1px);
+    background-size: 100% 2.1rem;
+    line-height: 2.1rem;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.hidden {
+    display: none;
+}
+
+.letter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(127, 85, 57, 0.2);
+    padding-bottom: 10px;
+}
+
+.date {
+    font-size: 0.95rem;
+    color: #6b5e53;
+    font-style: italic;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #8c7b6b;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--seal-color);
+}
+
+.letter-body {
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.letter-body[contenteditable="true"] {
+    background-color: rgba(255, 248, 220, 0.6);
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px dashed var(--accent-color);
+}
+
+.letter-body p {
+    margin-bottom: 2.1rem;
+    text-align: justify;
+}
+
+.salutation {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.closing {
+    margin-bottom: 0.5rem !important;
+}
+
+.signature {
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem !important;
+}
+
+.letter-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(127, 85, 57, 0.2);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    background-color: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+    .letter-paper {
+        padding: 30px 25px;
+    }
+}
+
+/* Configuração para impressão limpa */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+    .letter-paper {
+        box-shadow: none;
+        padding: 20px;
+    }
+    .close-btn, .letter-footer {
+        display: none;
+    }
+}
